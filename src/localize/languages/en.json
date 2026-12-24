@@ -308,6 +308,27 @@
       "counter_label": "Label below counter (optional, e.g. Closed)",
       "show_counter": "Show right-hand numeric counter (X / Total)",
       "show_details": "Show item details (open and unavailable pills)"
+    },
+    "number": {
+      "entity": "Numeric entity (input_number.* or number.*)",
+      "name": "Display title (optional)",
+      "label": "Subtitle / Label (optional)",
+      "icon": "Custom icon (optional)",
+      "layout": "Card layout",
+      "layout_horizontal": "Horizontal",
+      "layout_vertical": "Vertical",
+      "step": "Step increment (- / +)",
+      "step_helper": "Default: 1",
+      "min": "Minimum value (for input creation)",
+      "max": "Maximum value (for input creation)",
+      "unit_of_measurement": "Unit of measurement (e.g. °C, min, %)",
+      "helper_name": "Name of input to create if missing (optional)",
+      "theme_entity": "Dynamic theme entity (optional)",
+      "create_title": "Entity missing in Home Assistant",
+      "create_btn": "Create input",
+      "creating": "Creating...",
+      "created_ok": "Input created successfully",
+      "create_error": "Creation failed (admin rights required)"
     }
   }
 }

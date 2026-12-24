@@ -104,13 +104,15 @@ import { HaloCounterCard } from './components/halo-counter-card';
 import { HaloCounterCardEditor } from './editors/halo-counter-card-editor';
 import { HaloMarketplaceCard } from './components/halo-marketplace-card';
 import { HaloMarketplaceCardEditor } from './editors/halo-marketplace-card-editor';
+import { HaloNumberCard } from './components/halo-number-card';
+import { HaloNumberCardEditor } from './editors/halo-number-card-editor';
 
 import { voletHelperInstance } from './core/volet-helper';
 import * as lightHelper from './core/light-helper';
 import * as themeHelper from './core/theme-helper';
 import * as actionHandler from './core/action-handler';
 
-const VERSION = '1.8.0-beta.3';
+const VERSION = '1.9.0-beta.1';
 
 console.info(
   `%c  HALO-BUTTON-CARD  %c v${VERSION} `,
@@ -299,6 +301,21 @@ if (!customElements.get('halo-marketplace-card-editor')) {
   customElements.define('halo-marketplace-card-editor', HaloMarketplaceCardEditor);
 }
 
+window.customCards.push({
+  type: 'halo-number-card',
+  name: 'HALO Number Card',
+  description: 'Liquid Glass numeric stepper card (- / +) with configurable step (default 1) and guided input_number creation.',
+  preview: true,
+  icon: 'mdi:tune-variant'
+});
+
+if (!customElements.get('halo-number-card')) {
+  customElements.define('halo-number-card', HaloNumberCard);
+}
+if (!customElements.get('halo-number-card-editor')) {
+  customElements.define('halo-number-card-editor', HaloNumberCardEditor);
+}
+
 // Export for external consumers
 export {
   HaloButtonCard,
@@ -323,6 +340,8 @@ export {
   HaloCounterCardEditor,
   HaloMarketplaceCard,
   HaloMarketplaceCardEditor,
+  HaloNumberCard,
+  HaloNumberCardEditor,
   voletHelperInstance,
   lightHelper,
   themeHelper,

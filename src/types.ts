@@ -45,6 +45,7 @@ export interface HomeAssistant {
   connection?: any;
   states: Record<string, HassEntity>;
   callService: (domain: string, service: string, serviceData?: Record<string, any>) => Promise<void>;
+  callWS?: <T = any>(msg: Record<string, any>) => Promise<T>;
   language?: string;
   locale?: { language?: string; [key: string]: any };
   themes?: {
@@ -371,6 +372,30 @@ export interface HaloMarketplaceCardConfig {
   show_search?: boolean;
   show_select_all?: boolean;
   max_height?: number | string;
+}
+
+export interface HaloNumberCardConfig {
+  type: string;
+  entity?: string;
+  name?: string;
+  title?: string;
+  label?: string;
+  subtitle?: string;
+  icon?: string;
+  layout?: 'horizontal' | 'vertical';
+  step?: number;
+  min?: number;
+  max?: number;
+  unit_of_measurement?: string;
+  helper_name?: string;
+  color?: string | [number, number, number];
+  halo_color?: string | [number, number, number];
+  accent_color?: string | [number, number, number];
+  theme_entity?: string;
+  border_width?: number;
+  tap_action?: ActionConfig;
+  hold_action?: ActionConfig;
+  double_tap_action?: ActionConfig;
 }
 
 export interface VoletTrack {

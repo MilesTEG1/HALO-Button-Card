@@ -308,6 +308,27 @@
       "counter_label": "Libellé sous le compteur (optionnel, ex. Fermés)",
       "show_counter": "Afficher le compteur numérique à droite (X / Total)",
       "show_details": "Afficher le détail nominatif (pastilles des ouverts et indisponibles)"
+    },
+    "number": {
+      "entity": "Entité numérique (input_number.* ou number.*)",
+      "name": "Titre affiché (optionnel)",
+      "label": "Sous-titre / Libellé (optionnel)",
+      "icon": "Icône personnalisée (optionnel)",
+      "layout": "Disposition de la carte",
+      "layout_horizontal": "Horizontal",
+      "layout_vertical": "Vertical",
+      "step": "Pas de variation (- / +)",
+      "step_helper": "Par défaut : 1",
+      "min": "Valeur minimale (création du réglage)",
+      "max": "Valeur maximale (création du réglage)",
+      "unit_of_measurement": "Unité de mesure (ex. °C, min, %)",
+      "helper_name": "Nom du réglage à créer si absent (optionnel)",
+      "theme_entity": "Entité de thème dynamique (optionnel)",
+      "create_title": "Entité absente de Home Assistant",
+      "create_btn": "Créer le réglage",
+      "creating": "Création...",
+      "created_ok": "Réglage créé avec succès",
+      "create_error": "Erreur lors de la création (droits admin requis)"
     }
   }
 }
