@@ -6,11 +6,13 @@
 //                    scrupuleusement la ponctuation {}:;,>+~.
 // 🖥️  Machine cible : VM-203 - Agent-Debian-Caw
 // 👤 Auteur       : Pierrick / DÉDALE (Escouade Homelab)
-// 📦 Version      : 2.1.0
-// 📅 Date         : 2026-11-11
-// 🤖 LLM utilisé  : Gemini / Antigravity (DÉDALE)
+// 📦 Version      : 2.2.0
+// 📅 Date         : 2026-12-24
+// 🤖 LLM utilisé  : Gemini / Antigravity
 // ==============================================================================
 // 📋 CHANGELOG (antéchronologique)
+//   - 🆙 v2.2.0 (2026-12-24) : Extension à 12 cartes Web Components avec custom:halo-number-card
+//                              et ajustement du plafond MAX_BUNDLE_BYTES à 300 000 octets.
 //   - 🆙 v2.1.0 (2026-11-11) : Extension à 11 cartes Web Components avec custom:halo-marketplace-card
 //                              et ajustement du plafond MAX_BUNDLE_BYTES à 280 000 octets.
 //   - 🆙 v2.0.0 (2026-11-05) : Support de la roue chromatique interactive (Color Wheel Canvas)
@@ -38,7 +40,7 @@ const fs = require('fs');
 const path = require('path');
 const terser = require('terser');
 
-const MAX_BUNDLE_BYTES = 280000; // Limite adaptée pour 11 cartes Web Components (custom:halo-marketplace-card)
+const MAX_BUNDLE_BYTES = 300000; // Limite adaptée pour 12 cartes Web Components (custom:halo-number-card)
 const INPUT_PATH = path.resolve(__dirname, '../dist/halo-button-card.js');
 const OUTPUT_PATH = path.resolve(__dirname, '../dist/halo-button-card.min.js');
 
