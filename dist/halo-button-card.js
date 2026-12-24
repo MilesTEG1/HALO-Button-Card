@@ -1819,6 +1819,27 @@ var HaloButtonCard = (function (exports) {
           "counter_label": "Label below counter (optional, e.g. Closed)",
           "show_counter": "Show right-hand numeric counter (X / Total)",
           "show_details": "Show item details (open and unavailable pills)"
+        },
+        "number": {
+          "entity": "Numeric entity (input_number.* or number.*)",
+          "name": "Display title (optional)",
+          "label": "Subtitle / Label (optional)",
+          "icon": "Custom icon (optional)",
+          "layout": "Card layout",
+          "layout_horizontal": "Horizontal",
+          "layout_vertical": "Vertical",
+          "step": "Step increment (- / +)",
+          "step_helper": "Default: 1",
+          "min": "Minimum value (for input creation)",
+          "max": "Maximum value (for input creation)",
+          "unit_of_measurement": "Unit of measurement (e.g. °C, min, %)",
+          "helper_name": "Name of input to create if missing (optional)",
+          "theme_entity": "Dynamic theme entity (optional)",
+          "create_title": "Entity missing in Home Assistant",
+          "create_btn": "Create input",
+          "creating": "Creating...",
+          "created_ok": "Input created successfully",
+          "create_error": "Creation failed (admin rights required)"
         }
       }
     }
@@ -2134,6 +2155,27 @@ var HaloButtonCard = (function (exports) {
           "counter_label": "Libellé sous le compteur (optionnel, ex. Fermés)",
           "show_counter": "Afficher le compteur numérique à droite (X / Total)",
           "show_details": "Afficher le détail nominatif (pastilles des ouverts et indisponibles)"
+        },
+        "number": {
+          "entity": "Entité numérique (input_number.* ou number.*)",
+          "name": "Titre affiché (optionnel)",
+          "label": "Sous-titre / Libellé (optionnel)",
+          "icon": "Icône personnalisée (optionnel)",
+          "layout": "Disposition de la carte",
+          "layout_horizontal": "Horizontal",
+          "layout_vertical": "Vertical",
+          "step": "Pas de variation (- / +)",
+          "step_helper": "Par défaut : 1",
+          "min": "Valeur minimale (création du réglage)",
+          "max": "Valeur maximale (création du réglage)",
+          "unit_of_measurement": "Unité de mesure (ex. °C, min, %)",
+          "helper_name": "Nom du réglage à créer si absent (optionnel)",
+          "theme_entity": "Entité de thème dynamique (optionnel)",
+          "create_title": "Entité absente de Home Assistant",
+          "create_btn": "Créer le réglage",
+          "creating": "Création...",
+          "created_ok": "Réglage créé avec succès",
+          "create_error": "Erreur lors de la création (droits admin requis)"
         }
       }
     }
@@ -2388,7 +2430,7 @@ var HaloButtonCard = (function (exports) {
             fallback: '#f59e0b'
         }
     ];
-    const buildSchema$7 = (t) => [
+    const buildSchema$8 = (t) => [
         { name: 'name', selector: { text: {} } },
         { name: 'label', selector: { text: {} } },
         { name: 'icon', selector: { icon: {} } },
@@ -2668,7 +2710,7 @@ var HaloButtonCard = (function (exports) {
       `;
                 form = this.querySelector('#form');
                 if (form) {
-                    applyFormI18n(form, this._hass, "button", buildSchema$7(useLocalize(this._hass)));
+                    applyFormI18n(form, this._hass, "button", buildSchema$8(useLocalize(this._hass)));
                     form.data = this._formMetadata();
                     if (this._hass)
                         form.hass = this._hass;
@@ -3388,7 +3430,7 @@ var HaloButtonCard = (function (exports) {
      *                              - Style Panel Mix A+B (Halo Swatch + Nuancier 16 teintes + Curseur bordure).
      * ==============================================================================
      */
-    const buildSchema$6 = (t) => [
+    const buildSchema$7 = (t) => [
         { name: 'name', selector: { text: {} } },
         { name: 'label', selector: { text: {} } },
         { name: 'icon', selector: { icon: {} } },
@@ -3649,7 +3691,7 @@ var HaloButtonCard = (function (exports) {
       `;
                 form = this.querySelector('#form');
                 if (form) {
-                    applyFormI18n(form, this._hass, 'scene', buildSchema$6(useLocalize(this._hass)));
+                    applyFormI18n(form, this._hass, 'scene', buildSchema$7(useLocalize(this._hass)));
                     form.data = this._formMetadata();
                     if (this._hass)
                         form.hass = this._hass;
@@ -4642,7 +4684,7 @@ var HaloButtonCard = (function (exports) {
             stateEntityKey: 'input_text.couleur_volet_en_mouvement'
         }
     ];
-    const buildSchema$5 = (_t) => [
+    const buildSchema$6 = (_t) => [
         { name: 'entity', selector: { entity: { domain: 'cover' } } },
         { name: 'name', selector: { text: {} } }
     ];
@@ -4832,7 +4874,7 @@ var HaloButtonCard = (function (exports) {
       `;
                 form = this.querySelector('#form');
                 if (form) {
-                    applyFormI18n(form, this._hass, "cover", buildSchema$5(useLocalize(this._hass)));
+                    applyFormI18n(form, this._hass, "cover", buildSchema$6(useLocalize(this._hass)));
                     form.data = this._formMetadata();
                     if (this._hass)
                         form.hass = this._hass;
@@ -5933,7 +5975,7 @@ var HaloButtonCard = (function (exports) {
             fallback: '#64748b'
         }
     ];
-    const buildSchema$4 = (_t) => [
+    const buildSchema$5 = (_t) => [
         { name: 'entity', selector: { entity: { domain: 'light' } } },
         { name: 'name', selector: { text: {} } },
         { name: 'icon', selector: { icon: {} } },
@@ -6139,7 +6181,7 @@ var HaloButtonCard = (function (exports) {
       `;
                 form = this.querySelector('#form');
                 if (form) {
-                    applyFormI18n(form, this._hass, "light", buildSchema$4(useLocalize(this._hass)));
+                    applyFormI18n(form, this._hass, "light", buildSchema$5(useLocalize(this._hass)));
                     form.data = this._formMetadata();
                     if (this._hass)
                         form.hass = this._hass;
@@ -9051,7 +9093,7 @@ var HaloButtonCard = (function (exports) {
         { key: 'bar', icon: 'mdi:border-left-variant', labelKey: 'bar_tab' },
         { key: 'gradient', icon: 'mdi:gradient-horizontal', labelKey: 'gradient_tab' }
     ];
-    const buildSchema$3 = (_t) => [
+    const buildSchema$4 = (_t) => [
         { name: 'title', selector: { text: {} } },
         { name: 'content', selector: { text: { multiline: true } } },
         { name: 'theme_entity', selector: { entity: { domain: 'input_select' } } }
@@ -9319,7 +9361,7 @@ var HaloButtonCard = (function (exports) {
       `;
                 form = this.querySelector('#form');
                 if (form) {
-                    applyFormI18n(form, this._hass, 'markdown', buildSchema$3(useLocalize(this._hass)));
+                    applyFormI18n(form, this._hass, 'markdown', buildSchema$4(useLocalize(this._hass)));
                     form.data = this._formMetadata();
                     if (this._hass)
                         form.hass = this._hass;
@@ -9948,7 +9990,7 @@ var HaloButtonCard = (function (exports) {
      *                                     halo-fold-card-editor.
      * ==============================================================================
      */
-    const buildSchema$2 = (t) => [
+    const buildSchema$3 = (t) => [
         { name: 'name', selector: { text: {} } },
         { name: 'icon', selector: { icon: {} } },
         { name: 'theme_entity', selector: { entity: { domain: 'input_select' } } },
@@ -10346,7 +10388,7 @@ var HaloButtonCard = (function (exports) {
       `;
                 form = this.querySelector('#form');
                 if (form) {
-                    applyFormI18n(form, this._hass, 'fold', buildSchema$2(t));
+                    applyFormI18n(form, this._hass, 'fold', buildSchema$3(t));
                     form.data = this._formMetadata();
                     if (this._hass)
                         form.hass = this._hass;
@@ -11189,7 +11231,7 @@ var HaloButtonCard = (function (exports) {
             stateEntityKey: 'input_text.couleur_volet_en_mouvement'
         }
     ];
-    const buildSchema$1 = (t) => [
+    const buildSchema$2 = (t) => [
         {
             name: 'mode',
             selector: {
@@ -11423,7 +11465,7 @@ var HaloButtonCard = (function (exports) {
       `;
                 form = this.querySelector('#form');
                 if (form) {
-                    applyFormI18n(form, this._hass, 'counter', buildSchema$1(useLocalize(this._hass)));
+                    applyFormI18n(form, this._hass, 'counter', buildSchema$2(useLocalize(this._hass)));
                     form.data = this._formMetadata();
                     if (this._hass)
                         form.hass = this._hass;
@@ -12243,7 +12285,7 @@ var HaloButtonCard = (function (exports) {
      *   - 🆕 v1.8.0-beta.2 (2026-11-11) : Création initiale de l'éditeur custom:halo-marketplace-card-editor.
      * ==============================================================================
      */
-    const buildSchema = () => [
+    const buildSchema$1 = () => [
         { name: 'title', selector: { text: {} } },
         { name: 'icon', selector: { icon: {} } },
         {
@@ -12312,7 +12354,7 @@ var HaloButtonCard = (function (exports) {
             if (this._formEl) {
                 this._formEl.hass = this._hass;
                 this._formEl.data = this._config;
-                this._formEl.schema = buildSchema();
+                this._formEl.schema = buildSchema$1();
                 this._formEl.computeLabel = (schema) => {
                     const labels = {
                         title: 'Titre de la carte',
@@ -12327,6 +12369,870 @@ var HaloButtonCard = (function (exports) {
                 };
                 this._formEl.addEventListener('value-changed', (e) => this._valueChanged(e));
             }
+        }
+    }
+
+    /**
+     * ==============================================================================
+     * 📌 Nom du fichier : src/components/halo-number-card.ts
+     * 📝 Description   : Composant Web custom:halo-number-card.
+     *                    Tuile numérique Liquid Glass HALO dédiée au réglage de valeurs
+     *                    (`input_number.*` / `number.*`) avec boutons `-` / `+` intégrés,
+     *                    pas de variation configurable (`step`, défaut `1`), affichage
+     *                    de la valeur + unité, et création guidée du réglage
+     *                    (`input_number/create`) lorsque l'entité est absente.
+     * 🖥️  Machine cible : Navigateur Web / Home Assistant Lovelace
+     * 👤 Auteur       : Pierrick / IDA (Escouade Homelab)
+     * 📦 Version      : 1.9.0-beta.1
+     * 📅 Date         : 2026-12-24
+     * 🤖 LLM utilisé  : Gemini / Antigravity
+     * ==============================================================================
+     * 📋 CHANGELOG (antéchronologique)
+     *   - 🆕 v1.9.0-beta.1 (2026-12-24) : Création initiale de custom:halo-number-card
+     *                                     (stepper -/+ avec step défaut 1 et création
+     *                                     d'entrée numérique via input_number/create).
+     * ==============================================================================
+     */
+    class HaloNumberCard extends HTMLElement {
+        constructor() {
+            super();
+            this._createdEntityId = null;
+            this._isCreating = false;
+            this._createStatus = null;
+            // Persistent DOM references
+            this._cardEl = null;
+            this._iconBtnEl = null;
+            this._iconEl = null;
+            this._titleEl = null;
+            this._subtitleEl = null;
+            this._controlsEl = null;
+            this._minusBtnEl = null;
+            this._valuePillEl = null;
+            this._plusBtnEl = null;
+            this._createBtnEl = null;
+            this._unbindCardTouch = null;
+            this._root = this.attachShadow({ mode: 'open' });
+        }
+        get _t() {
+            return useLocalize(this._hass);
+        }
+        static getConfigElement() {
+            return document.createElement('halo-number-card-editor');
+        }
+        static getStubConfig() {
+            return {
+                layout: 'horizontal',
+                name: 'Réglage Numérique',
+                step: 1,
+                min: 0,
+                max: 100
+            };
+        }
+        setConfig(config) {
+            if (!config) {
+                throw new Error('Invalid configuration for halo-number-card');
+            }
+            this._config = {
+                layout: 'horizontal',
+                step: 1,
+                border_width: 1.5,
+                ...config
+            };
+            this._createdEntityId = null;
+            this._createStatus = null;
+            if (this._cardEl) {
+                this._render();
+            }
+        }
+        set hass(hass) {
+            const oldHass = this._hass;
+            this._hass = hass;
+            if (!this._cardEl) {
+                this._buildDom();
+                this._render();
+                return;
+            }
+            if (this._hasChanged(oldHass, hass)) {
+                this._render();
+            }
+        }
+        getCardSize() {
+            return this._config?.layout === 'vertical' ? 2 : 1;
+        }
+        connectedCallback() {
+            if (this._config && !this._cardEl) {
+                this._buildDom();
+                this._render();
+            }
+            else if (this._cardEl && !this._unbindCardTouch) {
+                this._bindInteractions();
+            }
+        }
+        disconnectedCallback() {
+            this._cleanupBindings();
+        }
+        _getEffectiveEntityId() {
+            return this._config?.entity || this._createdEntityId || undefined;
+        }
+        _hasChanged(oldHass, newHass) {
+            if (!oldHass)
+                return true;
+            const entityId = this._getEffectiveEntityId();
+            if (entityId && oldHass.states[entityId] !== newHass.states[entityId]) {
+                return true;
+            }
+            if (this._config.theme_entity && oldHass.states[this._config.theme_entity] !== newHass.states[this._config.theme_entity]) {
+                return true;
+            }
+            const commonThemes = [
+                'input_select.couleur_theme_chauffage',
+                'input_select.couleur_theme_eclairages',
+                'input_select.couleur_theme_ouvertures',
+                'input_select.couleur_theme_global'
+            ];
+            for (const te of commonThemes) {
+                if (oldHass.states[te] !== newHass.states[te])
+                    return true;
+            }
+            return false;
+        }
+        _getEffectiveColor() {
+            const explicit = this._config.color || this._config.halo_color || this._config.accent_color;
+            return resolveThemeColor(this._hass, explicit, this._config.theme_entity || 'input_select.couleur_theme_chauffage', '#26c6da');
+        }
+        _getStep() {
+            if (typeof this._config.step === 'number' && !isNaN(this._config.step) && this._config.step > 0) {
+                return this._config.step;
+            }
+            return 1;
+        }
+        _buildDom() {
+            this._root.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          box-sizing: border-box;
+          user-select: none;
+          -webkit-user-select: none;
+        }
+        ha-card {
+          position: relative;
+          display: flex;
+          box-sizing: border-box;
+          border-radius: 16px;
+          border: 1.5px solid transparent;
+          background: linear-gradient(160deg, rgba(20, 28, 38, 0.85), rgba(10, 15, 22, 0.92));
+          backdrop-filter: blur(20px) saturate(180%);
+          -webkit-backdrop-filter: blur(20px) saturate(180%);
+          transition: border 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                      box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                      filter 0.15s ease;
+          overflow: hidden;
+          cursor: pointer;
+        }
+        ha-card:hover {
+          filter: brightness(1.04);
+        }
+        ha-card.layout-horizontal {
+          flex-direction: row;
+          align-items: center;
+          padding: 12px 14px;
+          gap: 12px;
+          min-height: 64px;
+        }
+        ha-card.layout-vertical {
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 12px 10px;
+          gap: 8px;
+          text-align: center;
+          min-height: 96px;
+        }
+        .main-icon-btn {
+          width: 44px;
+          height: 44px;
+          min-width: 44px;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .text-column {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          min-width: 0;
+          gap: 2px;
+        }
+        ha-card.layout-vertical .text-column {
+          align-items: center;
+          width: 100%;
+        }
+        .title {
+          font-size: 14px;
+          font-weight: 600;
+          color: #e6f2f5;
+          line-height: 1.2;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: normal;
+          word-break: break-word;
+        }
+        .subtitle {
+          font-size: 12px;
+          color: rgba(220, 235, 240, 0.65);
+          line-height: 1.2;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: normal;
+        }
+        .controls {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          flex-shrink: 0;
+        }
+        .step-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 34px;
+          height: 34px;
+          padding: 0;
+          border-radius: 10px;
+          font-family: inherit;
+          cursor: pointer;
+          outline: none;
+          transition: transform 0.12s ease, filter 0.15s ease, opacity 0.2s ease;
+        }
+        .step-btn:hover:not(:disabled) {
+          filter: brightness(1.15);
+        }
+        .step-btn:active:not(:disabled) {
+          transform: scale(0.92);
+        }
+        .step-btn:disabled {
+          opacity: 0.35;
+          cursor: not-allowed;
+        }
+        .step-btn ha-icon {
+          --mdc-icon-size: 18px;
+          width: 18px;
+          height: 18px;
+        }
+        .value-pill {
+          min-width: 52px;
+          padding: 0 8px;
+          height: 34px;
+          border-radius: 10px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 13px;
+          font-weight: 700;
+          color: #f8fafc;
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid rgba(255, 255, 255, 0.10);
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+        .create-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          height: 34px;
+          padding: 0 12px;
+          border-radius: 10px;
+          font-family: inherit;
+          font-size: 12px;
+          font-weight: 600;
+          cursor: pointer;
+          outline: none;
+          white-space: nowrap;
+          transition: transform 0.12s ease, filter 0.15s ease;
+        }
+        .create-btn:hover:not(:disabled) {
+          filter: brightness(1.15);
+        }
+        .create-btn:active:not(:disabled) {
+          transform: scale(0.96);
+        }
+        .create-btn:disabled {
+          opacity: 0.6;
+          cursor: wait;
+        }
+        .create-btn ha-icon {
+          --mdc-icon-size: 16px;
+          width: 16px;
+          height: 16px;
+        }
+        ha-icon {
+          --mdc-icon-size: 22px;
+          width: 22px;
+          height: 22px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      </style>
+      <ha-card id="card">
+        <div class="main-icon-btn" id="main-icon-btn">
+          <ha-icon id="main-icon"></ha-icon>
+        </div>
+        <div class="text-column">
+          <div class="title" id="title"></div>
+          <div class="subtitle" id="subtitle"></div>
+        </div>
+        <div class="controls" id="controls">
+          <button type="button" class="step-btn" id="btn-minus" aria-label="Diminuer">
+            <ha-icon icon="mdi:minus"></ha-icon>
+          </button>
+          <div class="value-pill" id="value-pill"></div>
+          <button type="button" class="step-btn" id="btn-plus" aria-label="Augmenter">
+            <ha-icon icon="mdi:plus"></ha-icon>
+          </button>
+        </div>
+        <button type="button" class="create-btn" id="btn-create" style="display: none;">
+          <ha-icon icon="mdi:plus-circle-outline"></ha-icon>
+          <span id="btn-create-label"></span>
+        </button>
+      </ha-card>
+    `;
+            this._cardEl = this._root.getElementById('card');
+            this._iconBtnEl = this._root.getElementById('main-icon-btn');
+            this._iconEl = this._root.getElementById('main-icon');
+            this._titleEl = this._root.getElementById('title');
+            this._subtitleEl = this._root.getElementById('subtitle');
+            this._controlsEl = this._root.getElementById('controls');
+            this._minusBtnEl = this._root.getElementById('btn-minus');
+            this._valuePillEl = this._root.getElementById('value-pill');
+            this._plusBtnEl = this._root.getElementById('btn-plus');
+            this._createBtnEl = this._root.getElementById('btn-create');
+            this._bindButtonEvents();
+        }
+        _bindButtonEvents() {
+            const stopProp = (e) => e.stopPropagation();
+            [this._minusBtnEl, this._plusBtnEl, this._createBtnEl].forEach(btn => {
+                if (!btn)
+                    return;
+                btn.addEventListener('pointerdown', stopProp);
+                btn.addEventListener('click', stopProp);
+            });
+            this._minusBtnEl?.addEventListener('click', () => this._adjustValue(-1));
+            this._plusBtnEl?.addEventListener('click', () => this._adjustValue(1));
+            this._createBtnEl?.addEventListener('click', () => this._createHelper());
+        }
+        async _adjustValue(direction) {
+            const entityId = this._getEffectiveEntityId();
+            if (!entityId || !this._hass?.states?.[entityId])
+                return;
+            const stateObj = this._hass.states[entityId];
+            const current = parseFloat(stateObj.state);
+            if (isNaN(current))
+                return;
+            const step = this._getStep();
+            const min = typeof stateObj.attributes?.min === 'number' ? stateObj.attributes.min : (this._config.min ?? -Infinity);
+            const max = typeof stateObj.attributes?.max === 'number' ? stateObj.attributes.max : (this._config.max ?? Infinity);
+            const rawNext = current + direction * step;
+            const clamped = Math.min(max, Math.max(min, rawNext));
+            const rounded = Math.round(clamped * 1000) / 1000;
+            if (rounded === current)
+                return;
+            const domain = entityId.startsWith('number.') ? 'number' : 'input_number';
+            await this._hass.callService(domain, 'set_value', {
+                entity_id: entityId,
+                value: rounded
+            });
+        }
+        _deriveHelperName() {
+            if (this._config.helper_name?.trim())
+                return this._config.helper_name.trim();
+            if (this._config.name?.trim())
+                return this._config.name.trim();
+            if (this._config.title?.trim())
+                return this._config.title.trim();
+            const entityId = this._config.entity || '';
+            if (entityId.includes('.')) {
+                const slug = entityId.split('.')[1] || 'reglage_numerique';
+                return slug.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+            }
+            return 'Réglage Numérique';
+        }
+        async _createHelper() {
+            if (!this._hass?.callWS || this._isCreating)
+                return;
+            this._isCreating = true;
+            this._createStatus = this._t('number.creating');
+            this._render();
+            const name = this._deriveHelperName();
+            const min = typeof this._config.min === 'number' ? this._config.min : 0;
+            const max = typeof this._config.max === 'number' ? this._config.max : 100;
+            const step = this._getStep();
+            const unit = this._config.unit_of_measurement;
+            const icon = this._config.icon || 'mdi:tune-variant';
+            try {
+                const payload = {
+                    type: 'input_number/create',
+                    name,
+                    min,
+                    max,
+                    step,
+                    mode: 'box',
+                    icon
+                };
+                if (unit) {
+                    payload.unit_of_measurement = unit;
+                }
+                const created = await this._hass.callWS(payload);
+                if (created?.id) {
+                    this._createdEntityId = `input_number.${created.id}`;
+                }
+                this._createStatus = null;
+            }
+            catch (_err) {
+                this._createStatus = this._t('number.create_error');
+            }
+            finally {
+                this._isCreating = false;
+                this._render();
+            }
+        }
+        _render() {
+            if (!this._config || !this._cardEl)
+                return;
+            const layout = this._config.layout === 'vertical' ? 'vertical' : 'horizontal';
+            this._cardEl.className = `layout-${layout}`;
+            const entityId = this._getEffectiveEntityId();
+            const stateObj = entityId ? this._hass?.states?.[entityId] : undefined;
+            const isMissing = !entityId || !stateObj;
+            const color = isMissing ? '#f59e0b' : this._getEffectiveColor();
+            const bw = typeof this._config.border_width === 'number' ? this._config.border_width : 1.5;
+            this._cardEl.style.border = bw === 0 ? 'none' : `${bw}px solid ${color}73`;
+            this._cardEl.style.boxShadow =
+                `inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 16px ${color}33`;
+            if (this._iconBtnEl) {
+                this._iconBtnEl.style.background = `${color}22`;
+                this._iconBtnEl.style.border = `1px solid ${color}55`;
+                this._iconBtnEl.style.boxShadow = `0 0 12px ${color}33`;
+            }
+            if (this._iconEl) {
+                const iconName = this._config.icon || stateObj?.attributes?.icon || 'mdi:tune-variant';
+                this._iconEl.setAttribute('icon', iconName);
+                this._iconEl.style.color = color;
+            }
+            const title = this._config.name || this._config.title || stateObj?.attributes?.friendly_name || this._deriveHelperName();
+            if (this._titleEl) {
+                this._titleEl.textContent = title;
+            }
+            if (isMissing) {
+                if (this._subtitleEl) {
+                    this._subtitleEl.textContent = this._createStatus || this._t('number.create_title');
+                    this._subtitleEl.style.display = 'block';
+                }
+                if (this._controlsEl)
+                    this._controlsEl.style.display = 'none';
+                if (this._createBtnEl) {
+                    this._createBtnEl.style.display = 'inline-flex';
+                    this._createBtnEl.disabled = this._isCreating;
+                    this._createBtnEl.style.background = `${color}24`;
+                    this._createBtnEl.style.border = `1px solid ${color}66`;
+                    this._createBtnEl.style.color = color;
+                    const lbl = this._root.getElementById('btn-create-label');
+                    if (lbl)
+                        lbl.textContent = this._isCreating ? this._t('number.creating') : this._t('number.create_btn');
+                }
+            }
+            else {
+                const current = parseFloat(stateObj.state);
+                const unit = stateObj.attributes?.unit_of_measurement ?? this._config.unit_of_measurement ?? '';
+                const step = this._getStep();
+                const min = typeof stateObj.attributes?.min === 'number' ? stateObj.attributes.min : (this._config.min ?? -Infinity);
+                const max = typeof stateObj.attributes?.max === 'number' ? stateObj.attributes.max : (this._config.max ?? Infinity);
+                const subtitle = this._config.label || this._config.subtitle || '';
+                if (this._subtitleEl) {
+                    this._subtitleEl.textContent = subtitle;
+                    this._subtitleEl.style.display = subtitle ? 'block' : 'none';
+                }
+                if (this._createBtnEl)
+                    this._createBtnEl.style.display = 'none';
+                if (this._controlsEl)
+                    this._controlsEl.style.display = 'flex';
+                if (this._valuePillEl) {
+                    const displayVal = isNaN(current) ? stateObj.state : String(current);
+                    this._valuePillEl.textContent = unit ? `${displayVal} ${unit}` : displayVal;
+                    this._valuePillEl.style.borderColor = `${color}40`;
+                }
+                [this._minusBtnEl, this._plusBtnEl].forEach(btn => {
+                    if (!btn)
+                        return;
+                    btn.style.background = `${color}1F`;
+                    btn.style.border = `1px solid ${color}4D`;
+                    btn.style.color = color;
+                });
+                if (this._minusBtnEl) {
+                    this._minusBtnEl.disabled = isNaN(current) || current - step < min - 1e-6 && current <= min;
+                }
+                if (this._plusBtnEl) {
+                    this._plusBtnEl.disabled = isNaN(current) || current + step > max + 1e-6 && current >= max;
+                }
+            }
+            this._bindInteractions();
+        }
+        _bindInteractions() {
+            this._cleanupBindings();
+            const entityId = this._getEffectiveEntityId();
+            const tapAction = this._config.tap_action || (entityId ? { action: 'more-info', entity: entityId } : { action: 'none' });
+            if (this._cardEl) {
+                this._unbindCardTouch = bindTouchActions(this._cardEl, {
+                    onTap: () => handleAction(this, this._hass, tapAction, entityId),
+                    onHold: this._config.hold_action
+                        ? () => handleAction(this, this._hass, this._config.hold_action, entityId)
+                        : undefined,
+                    onDoubleTap: this._config.double_tap_action
+                        ? () => handleAction(this, this._hass, this._config.double_tap_action, entityId)
+                        : undefined
+                });
+            }
+        }
+        _cleanupBindings() {
+            if (this._unbindCardTouch) {
+                this._unbindCardTouch();
+                this._unbindCardTouch = null;
+            }
+        }
+    }
+
+    /**
+     * ==============================================================================
+     * 📌 Nom du fichier : src/editors/halo-number-card-editor.ts
+     * 📝 Description   : Éditeur visuel UI pour custom:halo-number-card.
+     *                    Permet de sélectionner l'entité numérique (`input_number` /
+     *                    `number`), régler le pas de variation (`step`, défaut `1`),
+     *                    les bornes (`min`, `max`, `unit_of_measurement`), créer
+     *                    directement l'entrée numérique si elle n'existe pas encore,
+     *                    et personnaliser la couleur et l'épaisseur de bordure HALO.
+     * 🖥️  Machine cible : Navigateur Web / Home Assistant Lovelace
+     * 👤 Auteur       : Pierrick / IDA (Escouade Homelab)
+     * 📦 Version      : 1.9.0-beta.1
+     * 📅 Date         : 2026-12-24
+     * 🤖 LLM utilisé  : Gemini / Antigravity
+     * ==============================================================================
+     * 📋 CHANGELOG (antéchronologique)
+     *   - 🆕 v1.9.0-beta.1 (2026-12-24) : Création initiale de l'éditeur visuel pour
+     *                                     custom:halo-number-card.
+     * ==============================================================================
+     */
+    const buildSchema = (t) => [
+        { name: 'entity', selector: { entity: { domain: ['input_number', 'number'] } } },
+        { name: 'name', selector: { text: {} } },
+        { name: 'label', selector: { text: {} } },
+        { name: 'icon', selector: { icon: {} } },
+        {
+            name: 'layout',
+            selector: {
+                select: {
+                    mode: 'dropdown',
+                    options: selectOptions(t, 'number', [
+                        ['horizontal', 'layout_horizontal'],
+                        ['vertical', 'layout_vertical']
+                    ])
+                }
+            }
+        },
+        { name: 'step', selector: { number: { min: 0.01, max: 1000, step: 0.05, mode: 'box' } } },
+        { name: 'min', selector: { number: { min: -1e4, max: 10000, step: 0.5, mode: 'box' } } },
+        { name: 'max', selector: { number: { min: -1e4, max: 10000, step: 0.5, mode: 'box' } } },
+        { name: 'unit_of_measurement', selector: { text: {} } },
+        { name: 'helper_name', selector: { text: {} } },
+        { name: 'theme_entity', selector: { entity: { domain: ['input_select', 'input_text'] } } }
+    ];
+    class HaloNumberCardEditor extends HTMLElement {
+        constructor() {
+            super(...arguments);
+            this._lang = 'en';
+            this._swatchCircleEl = null;
+            this._colorInputEl = null;
+            this._swatchNameEl = null;
+            this._swatchHexEl = null;
+            this._chipsContainerEl = null;
+            this._borderSliderEl = null;
+            this._borderValBadgeEl = null;
+            this._createBoxEl = null;
+            this._createBtnEl = null;
+            this._createMsgEl = null;
+        }
+        setConfig(config) {
+            this._config = {
+                layout: 'horizontal',
+                step: 1,
+                border_width: 1.5,
+                ...config
+            };
+            this._render();
+        }
+        set hass(hass) {
+            this._hass = hass;
+            if (this._config && this.querySelector('#form') && getLang(hass) !== this._lang) {
+                this.innerHTML = '';
+                this._render();
+                return;
+            }
+            const form = this.querySelector('#form');
+            if (form) {
+                form.hass = hass;
+            }
+            this._syncStylePanel();
+            this._syncCreateBox();
+        }
+        _fireConfigChanged() {
+            this.dispatchEvent(new CustomEvent('config-changed', {
+                detail: { config: this._config },
+                bubbles: true,
+                composed: true
+            }));
+        }
+        _getColorHex() {
+            const fallback = '#26c6da';
+            return toHexColor(this._config?.color || this._config?.halo_color, fallback);
+        }
+        _updateColor(colorValue) {
+            this._config = {
+                ...this._config,
+                color: colorValue
+            };
+            this._syncStylePanel();
+            this._fireConfigChanged();
+        }
+        _updateBorderWidth(widthValue) {
+            this._config = {
+                ...this._config,
+                border_width: widthValue
+            };
+            this._syncStylePanel();
+            this._fireConfigChanged();
+        }
+        _formMetadata() {
+            if (!this._config)
+                return {};
+            const data = { ...this._config };
+            delete data.border_width;
+            delete data.color;
+            delete data.halo_color;
+            delete data.accent_color;
+            return data;
+        }
+        _valueChanged(ev) {
+            if (!this._config || !ev.detail.value)
+                return;
+            this._config = {
+                ...this._config,
+                ...ev.detail.value
+            };
+            this._syncStylePanel();
+            this._syncCreateBox();
+            this._fireConfigChanged();
+        }
+        _syncCreateBox() {
+            if (!this._createBoxEl || !this._config)
+                return;
+            const entityId = this._config.entity;
+            const exists = Boolean(entityId && this._hass?.states?.[entityId]);
+            this._createBoxEl.style.display = exists ? 'none' : 'flex';
+        }
+        async _createHelper() {
+            if (!this._hass?.callWS || !this._createBtnEl)
+                return;
+            const t = useLocalize(this._hass);
+            this._createBtnEl.disabled = true;
+            if (this._createMsgEl)
+                this._createMsgEl.textContent = t('number.creating');
+            const name = this._config.helper_name?.trim()
+                || this._config.name?.trim()
+                || (this._config.entity?.includes('.')
+                    ? this._config.entity.split('.')[1].replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+                    : 'Réglage Numérique');
+            const payload = {
+                type: 'input_number/create',
+                name,
+                min: typeof this._config.min === 'number' ? this._config.min : 0,
+                max: typeof this._config.max === 'number' ? this._config.max : 100,
+                step: typeof this._config.step === 'number' && this._config.step > 0 ? this._config.step : 1,
+                mode: 'box',
+                icon: this._config.icon || 'mdi:tune-variant'
+            };
+            if (this._config.unit_of_measurement) {
+                payload.unit_of_measurement = this._config.unit_of_measurement;
+            }
+            try {
+                const created = await this._hass.callWS(payload);
+                if (created?.id) {
+                    this._config = {
+                        ...this._config,
+                        entity: `input_number.${created.id}`
+                    };
+                    const form = this.querySelector('#form');
+                    if (form)
+                        form.data = this._formMetadata();
+                    this._fireConfigChanged();
+                    if (this._createMsgEl)
+                        this._createMsgEl.textContent = t('number.created_ok');
+                }
+            }
+            catch (_err) {
+                if (this._createMsgEl)
+                    this._createMsgEl.textContent = t('number.create_error');
+            }
+            finally {
+                this._createBtnEl.disabled = false;
+                this._syncCreateBox();
+            }
+        }
+        _syncStylePanel() {
+            if (!this._config)
+                return;
+            const activeHex = this._getColorHex();
+            const activeName = colorDisplayName(this._hass, this._config.color || this._config.halo_color, 'editor.color_default_halo');
+            if (this._swatchCircleEl) {
+                this._swatchCircleEl.style.background = activeHex;
+                this._swatchCircleEl.style.boxShadow = `0 0 12px ${activeHex}88, inset 0 1px 0 rgba(255, 255, 255, 0.4)`;
+                this._swatchCircleEl.style.borderColor = activeHex;
+            }
+            if (this._colorInputEl)
+                this._colorInputEl.value = activeHex;
+            if (this._swatchNameEl)
+                this._swatchNameEl.textContent = activeName;
+            if (this._swatchHexEl)
+                this._swatchHexEl.textContent = activeHex.toUpperCase();
+            if (this._chipsContainerEl) {
+                const activeRaw = this._config.color || this._config.halo_color;
+                this._chipsContainerEl.querySelectorAll('.halo-chip').forEach(btn => {
+                    const chipName = btn.getAttribute('data-name');
+                    const chipHex = btn.getAttribute('data-hex');
+                    btn.classList.toggle('active', chipName === activeRaw || chipHex?.toLowerCase() === activeHex.toLowerCase());
+                });
+            }
+            const bw = typeof this._config.border_width === 'number' ? this._config.border_width : 1.5;
+            if (this._borderSliderEl)
+                this._borderSliderEl.value = String(bw);
+            if (this._borderValBadgeEl)
+                this._borderValBadgeEl.textContent = borderBadge(useLocalize(this._hass), bw);
+        }
+        _render() {
+            if (!this._config)
+                return;
+            let form = this.querySelector('#form');
+            if (!form) {
+                const t = useLocalize(this._hass);
+                this._lang = getLang(this._hass);
+                this.innerHTML = `
+        <style>
+          ${COMMON_EDITOR_STYLES}
+          .halo-create-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(245, 158, 11, 0.10);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            margin-top: 12px;
+          }
+          .halo-create-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 13px;
+            color: #fde68a;
+          }
+          .halo-create-msg {
+            font-size: 11.5px;
+            opacity: 0.8;
+          }
+          .halo-create-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(245, 158, 11, 0.55);
+            background: rgba(245, 158, 11, 0.22);
+            color: #fef3c7;
+            font-weight: 600;
+            font-size: 12.5px;
+            cursor: pointer;
+          }
+        </style>
+
+        <div class="halo-editor-wrap">
+          <ha-form id="form"></ha-form>
+          <div class="halo-create-box" id="create-box" style="display: none;">
+            <div class="halo-create-info">
+              <span>${t('number.create_title')}</span>
+              <span class="halo-create-msg" id="create-msg"></span>
+            </div>
+            <button type="button" class="halo-create-action" id="create-btn">
+              <ha-icon icon="mdi:plus-circle-outline"></ha-icon>
+              <span>${t('number.create_btn')}</span>
+            </button>
+          </div>
+          ${stylePanelHtml(t, {
+                title: t('editor.style_title_colors'),
+                leftTitle: t('editor.active_color'),
+                borderTitle: t('editor.border_title_single')
+            })}
+        </div>
+      `;
+                form = this.querySelector('#form');
+                if (form) {
+                    applyFormI18n(form, this._hass, 'number', buildSchema(useLocalize(this._hass)));
+                    form.data = this._formMetadata();
+                    if (this._hass)
+                        form.hass = this._hass;
+                    form.addEventListener('value-changed', (ev) => this._valueChanged(ev));
+                }
+                this._initDomBindings();
+            }
+            else {
+                form.data = this._formMetadata();
+                if (this._hass)
+                    form.hass = this._hass;
+            }
+            this._syncStylePanel();
+            this._syncCreateBox();
+        }
+        _initDomBindings() {
+            this._swatchCircleEl = this.querySelector('#swatch-circle');
+            this._colorInputEl = this.querySelector('#native-color-input');
+            this._swatchNameEl = this.querySelector('#swatch-name');
+            this._swatchHexEl = this.querySelector('#swatch-hex');
+            this._chipsContainerEl = this.querySelector('#chips-grid');
+            this._borderSliderEl = this.querySelector('#border-slider-input');
+            this._borderValBadgeEl = this.querySelector('#border-val-text');
+            this._createBoxEl = this.querySelector('#create-box');
+            this._createBtnEl = this.querySelector('#create-btn');
+            this._createMsgEl = this.querySelector('#create-msg');
+            this._createBtnEl?.addEventListener('click', () => this._createHelper());
+            const triggerColor = () => this._colorInputEl?.click();
+            this.querySelector('#swatch-circle-wrap')?.addEventListener('click', triggerColor);
+            this.querySelector('#pipette-btn')?.addEventListener('click', triggerColor);
+            this._colorInputEl?.addEventListener('input', (e) => {
+                const val = e.target.value;
+                if (val)
+                    this._updateColor(val);
+            });
+            if (this._chipsContainerEl) {
+                buildChips(this._chipsContainerEl, this._hass, name => this._updateColor(name));
+            }
+            this._borderSliderEl?.addEventListener('input', (e) => {
+                const val = parseFloat(e.target.value);
+                if (!isNaN(val))
+                    this._updateBorderWidth(val);
+            });
         }
     }
 
@@ -12413,7 +13319,7 @@ var HaloButtonCard = (function (exports) {
      *   - 🆕 v1.0.0 (2026-10-29) : Création initiale avec halo-cover-card et halo-separator-card.
      * ==============================================================================
      */
-    const VERSION = '1.8.0-beta.3';
+    const VERSION = '1.9.0-beta.1';
     console.info(`%c  HALO-BUTTON-CARD  %c v${VERSION} `, 'color: #0b0f19; background: #26c6da; font-weight: 700; border-radius: 4px 0 0 4px; padding: 2px 4px;', 'color: #ffffff; background: #1e293b; font-weight: 700; border-radius: 0 4px 4px 0; padding: 2px 4px;');
     window.customCards = window.customCards || [];
     window.customCards.push({
@@ -12560,6 +13466,19 @@ var HaloButtonCard = (function (exports) {
     if (!customElements.get('halo-marketplace-card-editor')) {
         customElements.define('halo-marketplace-card-editor', HaloMarketplaceCardEditor);
     }
+    window.customCards.push({
+        type: 'halo-number-card',
+        name: 'HALO Number Card',
+        description: 'Liquid Glass numeric stepper card (- / +) with configurable step (default 1) and guided input_number creation.',
+        preview: true,
+        icon: 'mdi:tune-variant'
+    });
+    if (!customElements.get('halo-number-card')) {
+        customElements.define('halo-number-card', HaloNumberCard);
+    }
+    if (!customElements.get('halo-number-card-editor')) {
+        customElements.define('halo-number-card-editor', HaloNumberCardEditor);
+    }
 
     exports.HaloButtonCard = HaloButtonCard;
     exports.HaloButtonCardEditor = HaloButtonCardEditor;
@@ -12577,6 +13496,8 @@ var HaloButtonCard = (function (exports) {
     exports.HaloMarkdownCardEditor = HaloMarkdownCardEditor;
     exports.HaloMarketplaceCard = HaloMarketplaceCard;
     exports.HaloMarketplaceCardEditor = HaloMarketplaceCardEditor;
+    exports.HaloNumberCard = HaloNumberCard;
+    exports.HaloNumberCardEditor = HaloNumberCardEditor;
     exports.HaloPaletteCard = HaloPaletteCard;
     exports.HaloPaletteCardEditor = HaloPaletteCardEditor;
     exports.HaloSceneCard = HaloSceneCard;

@@ -1,0 +1,12 @@
+# .gitleaks.toml — Configuration Gitleaks pour HALO-Button-Card
+title = "Gitleaks HALO-Button-Card Configuration"
+
+[extend]
+
+[allowlist]
+description = "Exclusions de faux positifs HALO-Button-Card"
+paths = [
+  '''package-lock\.json$''',
+  '''dist/''',
+  '''node_modules/'''
+]
